@@ -179,7 +179,7 @@ theorem NS.compress {ι : Type} [Fintype ι] [DecidableEq ι] (h : ℕ) (hh : 0 
     simp [U, Fintype.mem_piFinset, abs_le]
   let R := fun r : ↥U => NS.cast r.val
   let b := fun r : ↥U => if 0 < r.val ⬝ᵥ a then (1 : ℤ) else 0
-  have init : ∀ r : ↥U, (b r : ℚ) ≤ R r ⬝ᵥ NS.cast a := by
+  have feasibleStart : ∀ r : ↥U, (b r : ℚ) ≤ R r ⬝ᵥ NS.cast a := by
     intro r
     unfold R
     rw [NS.cast_dot]
@@ -197,7 +197,7 @@ theorem NS.compress {ι : Type} [Fintype ι] [DecidableEq ι] (h : ℕ) (hh : 0 
     ext i j
     by_cases he : i = j <;> simp [NS.rows, R, NS.cast, e,
       Matrix.one_apply, he, Ne.symm]
-  obtain ⟨x,m,hx,hm,ht⟩ := NS.vertex R (NS.cast b) ⟨NS.cast a, init⟩
+  obtain ⟨x,m,hx,hm,ht⟩ := NS.vertex R (NS.cast b) ⟨NS.cast a, feasibleStart⟩
     ⟨e,by rw [base]; exact isUnit_one⟩ univ
   let A := Matrix.of fun i => (m i).val
   have hA : ∀ i j, |A i j| ≤ (h : ℤ) := fun i => ((mem _).mp (m i).property).1
